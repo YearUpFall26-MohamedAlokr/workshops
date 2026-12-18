@@ -3,6 +3,7 @@ package com.pluralsight.dealership_api.Models;
 import java.util.ArrayList;
 
 public class Dealership {
+    private int dealershipId;
     private String name;
     private String address;
     private String phone;
