@@ -16,7 +16,6 @@ public class Dealership {
         this.address = address;
         this.phone = phone;
         this.inventory=inventory;
-
     }
 
     public ArrayList<Vehicle> getVehiclesByPrice(BigDecimal min, BigDecimal max){
