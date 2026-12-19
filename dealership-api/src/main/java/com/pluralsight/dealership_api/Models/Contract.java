@@ -1,18 +1,70 @@
 package com.pluralsight.dealership_api.Models;
 
-public class Contract {
+import jakarta.persistence.*;
+
+import java.time.LocalDate;
+
+@Entity
+@Table(name="contracts")
+@Inheritance(strategy = InheritanceType.JOINED)
+public abstract class Contract {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int contractId;
-    private String date;
+    private LocalDate date;
     private String customerName;
     private String customerEmail;
-    private int vin;
+    @ManyToOne
+    @JoinColumn(name = "vin")
+    private Vehicle vehicleSold;
 
+    protected Contract() {
 
-    public Contract(int contractId, String date, String customerName, String customerEmail, int vin) {
-        this.contractId = contractId;
+    }
+
+    public Contract (LocalDate date, String customerName, String customerEmail, Vehicle vehicleSold) {
         this.date = date;
         this.customerName = customerName;
         this.customerEmail = customerEmail;
-        this.vin = vin;
+        this.vehicleSold = vehicleSold;
+    }
+
+    public int getContractId() {
+        return contractId;
+    }
+    public void setContractId(int contractId) {
+        this.contractId = contractId;
+    }
+
+    public LocalDate getDate() {
+        return date;
+    }
+
+    public void setDate(LocalDate date) {
+        this.date = date;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public String getCustomerEmail() {
+        return customerEmail;
+    }
+
+    public void setCustomerEmail(String customerEmail) {
+        this.customerEmail = customerEmail;
+    }
+
+    public Vehicle getVehicleSold() {
+        return vehicleSold;
+    }
+
+    public void setVehicleSold(Vehicle vehicleSold) {
+        this.vehicleSold = vehicleSold;
     }
 }

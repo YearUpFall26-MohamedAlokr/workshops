@@ -47,6 +47,7 @@ public abstract class Contract {
     public void setVehicleSold(Vehicle vehicleSold) {
         this.vehicleSold = vehicleSold;
     }
+
     public abstract BigDecimal getTotalPrice();
 
     public abstract BigDecimal getMonthlyPayment();

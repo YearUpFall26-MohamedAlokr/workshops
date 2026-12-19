@@ -18,6 +18,10 @@ public class Dealership {
         this.inventory=inventory;
     }
 
+    public ArrayList<Vehicle> getAllVehicles(){
+         return inventory;
+    }
+
     public ArrayList<Vehicle> getVehiclesByPrice(BigDecimal min, BigDecimal max){
         ArrayList<Vehicle> vehicles = new ArrayList<>();
         for(Vehicle vehicle:inventory){
@@ -76,10 +80,6 @@ public class Dealership {
             }
         }
         return vehicles;
-    }
-
-    public ArrayList<Vehicle> getAllVehicles(){
-         return inventory;
     }
 
     public Vehicle processGetByVin(int vin) {
