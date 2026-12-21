@@ -4,6 +4,7 @@ import com.pluralsight.dealership_api.Models.Vehicle;
 import com.pluralsight.dealership_api.Services.VehicleService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import java.math.BigDecimal;
 
 import java.util.List;
 
@@ -14,11 +15,6 @@ public class VehicleController {
     private final VehicleService vehicleService;
 
     public VehicleController(VehicleService vehicleService) {this.vehicleService = vehicleService;}
-
-    @GetMapping
-    public List<Vehicle> getAllVehicles() {
-        return vehicleService.getAllVehicles();
-    }
 
     @GetMapping("/{vin}")
     public ResponseEntity<Vehicle> getVehicleByVin(@PathVariable String vin) {
@@ -45,6 +41,24 @@ public class VehicleController {
     public ResponseEntity<Void> deleteVehicle(@PathVariable String vin) {
         vehicleService.deleteVehicle(vin);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping
+    public List<Vehicle> getAllVehicles(
+            @RequestParam(required = false) BigDecimal minPrice,
+            @RequestParam(required = false) BigDecimal maxPrice,
+            @RequestParam(required = false) String make,
+            @RequestParam(required = false) String model,
+            @RequestParam(required = false) Integer minYear,
+            @RequestParam(required = false) Integer maxYear,
+            @RequestParam(required = false) String color,
+            @RequestParam(required = false) Integer minMiles,
+            @RequestParam(required = false) Integer maxMiles) {
+
+        return vehicleService.searchVehicles(
+                minPrice, maxPrice, make, model,
+                minYear, maxYear, color, minMiles, maxMiles
+        );
     }
 
 }
