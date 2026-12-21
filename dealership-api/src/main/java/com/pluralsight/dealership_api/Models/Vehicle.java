@@ -1,5 +1,5 @@
 package com.pluralsight.dealership_api.Models;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
@@ -9,7 +9,6 @@ public class Vehicle {
 
     @Id
     private String vin;
-
     private int year;
     private String make;
     private String model;
@@ -20,7 +19,7 @@ public class Vehicle {
     @Column(precision = 12, scale = 2)
     private BigDecimal price;
 
-    @JsonManagedReference
+    @JsonBackReference
     @ManyToOne
     @JoinColumn(name = "dealership_id")
     private Dealership dealership;
